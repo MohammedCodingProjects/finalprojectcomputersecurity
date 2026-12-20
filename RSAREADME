@@ -1,0 +1,25 @@
+RSA Timing Side Channel Demo
+rsaimplementation.cpp - vulnerable RSA (timing depends on the secret exponent)
+rsa_defense.cpp - defended RSA (Montgomery ladder + blinding)
+Requirements
+g++ and the Crypto++ library
+An x86 CPU (the code uses __rdtsc())
+
+Install on Ubuntu/Debian:
+
+bash
+sudo apt install g++ libcrypto++-dev
+Build
+bash
+g++ -std=c++17 -O2 rsaimplementation.cpp -o rsa_leak -lcryptopp
+g++ -std=c++17 -O2 rsa_defense.cpp -o rsa_defense -lcryptopp
+Run
+bash
+./rsa_leak
+./rsa_defense
+What to look for
+
+Both print all 20 round trips passed, then a ratio high/low.
+
+rsa_leak: ratio well above 1 (timing leaks the exponent's bits)
+rsa_defense: ratio close to 1 (leak removed)
